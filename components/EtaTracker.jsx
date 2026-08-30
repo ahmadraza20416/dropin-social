@@ -110,8 +110,8 @@ export function EtaTracker({ hangoutId, currentUserId, initialMembers, onAllArri
     <section className="glass-card p-5 sm:p-6">
       <div className="mb-5 flex items-center justify-between">
         <div>
-          <h3 className="font-display text-xl font-bold text-white">Who is coming</h3>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <h3 className="font-display text-xl font-bold text-surface-900">Who is coming</h3>
+          <p className="mt-0.5 text-xs text-surface-400">
             {arrivedCount}/{members.length} arrived
           </p>
         </div>
@@ -119,7 +119,7 @@ export function EtaTracker({ hangoutId, currentUserId, initialMembers, onAllArri
         {/* Arrival progress ring */}
         <div className="relative h-12 w-12">
           <svg className="h-12 w-12 -rotate-90" viewBox="0 0 48 48">
-            <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" strokeWidth="3" className="text-white/10" />
+            <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" strokeWidth="3" className="text-surface-900/10" />
             <circle
               cx="24" cy="24" r="20" fill="none" stroke="currentColor" strokeWidth="3"
               strokeDasharray={2 * Math.PI * 20}
@@ -128,7 +128,7 @@ export function EtaTracker({ hangoutId, currentUserId, initialMembers, onAllArri
               className="text-emerald-400 transition-all duration-700"
             />
           </svg>
-          <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-white">
+          <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-surface-900">
             {arrivedCount}
           </span>
         </div>
@@ -141,19 +141,19 @@ export function EtaTracker({ hangoutId, currentUserId, initialMembers, onAllArri
           return (
             <li
               key={member.userId}
-              className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 transition-all duration-300 hover:bg-white/[0.05]"
+              className="flex items-center gap-3 rounded-2xl border border-surface-200 bg-surface-50 px-4 py-3 transition-all duration-300 hover:bg-surface-50"
               style={{ animationDelay: `${index * 80}ms` }}
             >
               {/* Avatar */}
               <div className="relative shrink-0">
-                <div className={`h-10 w-10 overflow-hidden rounded-full bg-gradient-to-br ${member.arrived ? "from-emerald-300 to-green-500" : "from-amber-300/80 to-rose-500/70"} ring-2 ${member.arrived ? "ring-emerald-400/40" : "ring-white/10"} transition-all duration-500`}>
+                <div className={`h-10 w-10 overflow-hidden rounded-full bg-gradient-to-br ${member.arrived ? "from-emerald-300 to-green-500" : "from-amber-300/80 to-rose-500/70"} ring-2 ${member.arrived ? "ring-emerald-400/40" : "ring-surface-200"} transition-all duration-500`}>
                   {member.avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={member.avatarUrl} alt={member.displayName} className="h-full w-full object-cover" />
                   ) : null}
                 </div>
                 {member.arrived && (
-                  <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-400 text-[8px] text-white animate-bounce-in">
+                  <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-400 text-[8px] text-surface-900 animate-bounce-in">
                     ✓
                   </span>
                 )}
@@ -161,10 +161,10 @@ export function EtaTracker({ hangoutId, currentUserId, initialMembers, onAllArri
 
               {/* Name + status */}
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-slate-100 truncate">
+                <p className="text-sm font-semibold text-surface-800 truncate">
                   {isMe ? "You" : member.displayName}
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-surface-400">
                   {member.arrived ? "At the spot" : "En route"}
                 </p>
               </div>
@@ -173,7 +173,7 @@ export function EtaTracker({ hangoutId, currentUserId, initialMembers, onAllArri
               <div className={`rounded-full px-3 py-1.5 text-xs font-bold tabular-nums transition-all duration-500 ${
                 member.arrived
                   ? "bg-emerald-500/15 text-emerald-300 border border-emerald-400/20"
-                  : "bg-white/[0.06] text-slate-200 border border-white/[0.08]"
+                  : "bg-surface-100 text-surface-700 border border-surface-200"
               }`}>
                 {member.arrived ? (
                   <span className="flex items-center gap-1">
@@ -197,7 +197,7 @@ export function EtaTracker({ hangoutId, currentUserId, initialMembers, onAllArri
           type="button"
           onClick={markArrived}
           disabled={arriveLoading}
-          className="mt-4 w-full rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 px-5 py-3.5 font-display text-sm font-bold text-white shadow-glow-teal transition-all hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-4 w-full rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 px-5 py-3.5 font-display text-sm font-bold text-surface-900 shadow-glow-teal transition-all hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {arriveLoading ? (
             <span className="flex items-center justify-center gap-2">

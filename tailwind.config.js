@@ -8,20 +8,36 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ember: {
-          50: "#fff4e8",
-          100: "#ffe1c7",
-          200: "#ffc08f",
-          300: "#ffa15f",
-          400: "#ff7f3a",
-          500: "#ef5f1f",
-          600: "#d94a14",
+        brand: {
+          50: "#ecfdf5",
+          100: "#d1fae5",
+          200: "#a7f3d0",
+          300: "#6ee7b7",
+          400: "#34d399",
+          500: "#10b981",
+          600: "#059669",
+          700: "#047857",
         },
-        night: {
-          900: "#0f121a",
-          800: "#1a2030",
-          700: "#242d42",
-          600: "#2e3a52",
+        coral: {
+          50: "#fff4ef",
+          100: "#ffe6db",
+          200: "#ffcbb5",
+          300: "#ffa88a",
+          400: "#ff7a59",
+          500: "#f65f3d",
+          600: "#e14b2a",
+        },
+        surface: {
+          50: "#f7f9fc",
+          100: "#eef2f9",
+          200: "#e2e8f2",
+          300: "#cbd5e4",
+          400: "#94a3b8",
+          500: "#64748b",
+          600: "#475569",
+          700: "#334155",
+          800: "#1e293b",
+          900: "#0f172a",
         },
         vibe: {
           chill: "#818cf8",
@@ -33,13 +49,19 @@ module.exports = {
         },
       },
       boxShadow: {
-        pulse: "0 10px 35px rgba(239, 95, 31, 0.35)",
-        "glow-sm": "0 0 15px rgba(167, 139, 250, 0.3)",
-        "glow-md": "0 0 30px rgba(167, 139, 250, 0.25)",
-        "glow-lg": "0 0 60px rgba(167, 139, 250, 0.2)",
-        "glow-ember": "0 0 30px rgba(239, 95, 31, 0.3)",
-        "glow-teal": "0 0 30px rgba(45, 212, 191, 0.3)",
-        "inner-glow": "inset 0 1px 0 rgba(255,255,255,0.06)",
+        soft: "0 2px 12px rgba(15, 23, 42, 0.06)",
+        "soft-md": "0 6px 24px rgba(15, 23, 42, 0.08)",
+        "soft-lg": "0 16px 48px rgba(15, 23, 42, 0.12)",
+        brand: "0 6px 20px rgba(16, 185, 129, 0.28)",
+        "brand-lg": "0 12px 32px rgba(16, 185, 129, 0.35)",
+        coral: "0 6px 20px rgba(255, 122, 89, 0.3)",
+        pulse: "0 10px 35px rgba(16, 185, 129, 0.35)",
+        "glow-sm": "0 0 15px rgba(16, 185, 129, 0.25)",
+        "glow-md": "0 6px 24px rgba(16, 185, 129, 0.2)",
+        "glow-lg": "0 12px 40px rgba(16, 185, 129, 0.18)",
+        "glow-ember": "0 6px 20px rgba(255, 122, 89, 0.28)",
+        "glow-teal": "0 6px 20px rgba(45, 212, 191, 0.28)",
+        "inner-glow": "inset 0 1px 0 rgba(255,255,255,0.8)",
       },
       fontFamily: {
         display: ["'Space Grotesk'", "sans-serif"],
@@ -84,8 +106,8 @@ module.exports = {
           "100%": { backgroundPosition: "200% 0" },
         },
         "pulse-glow": {
-          "0%, 100%": { boxShadow: "0 0 15px rgba(239, 95, 31, 0.3)" },
-          "50%": { boxShadow: "0 0 35px rgba(239, 95, 31, 0.6)" },
+          "0%, 100%": { boxShadow: "0 0 12px rgba(16, 185, 129, 0.25)" },
+          "50%": { boxShadow: "0 0 28px rgba(16, 185, 129, 0.5)" },
         },
         "pulse-ring": {
           "0%": { transform: "scale(0.8)", opacity: "1" },
@@ -138,6 +160,11 @@ module.exports = {
           "0%": { width: "100%" },
           "100%": { width: "0%" },
         },
+        shake: {
+          "0%, 100%": { transform: "translateX(0)" },
+          "20%, 60%": { transform: "translateX(-6px)" },
+          "40%, 80%": { transform: "translateX(6px)" },
+        },
       },
       animation: {
         "fade-in": "fade-in 0.5s ease-out",
@@ -160,6 +187,7 @@ module.exports = {
         "radar-sweep": "radar-sweep 4s linear infinite",
         "slide-down": "slide-down 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
         "shrink-width": "shrink-width 5s linear forwards",
+        shake: "shake 0.4s ease-in-out",
       },
       transitionTimingFunction: {
         spring: "cubic-bezier(0.16, 1, 0.3, 1)",

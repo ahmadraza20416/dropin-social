@@ -140,10 +140,10 @@ export default function HomePage() {
           <section className="glass-card p-5 sm:p-7">
             <div className="mb-5 flex items-center justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Live signals</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-surface-400">Live signals</p>
                 <h2 className="mt-1 font-display text-xl font-bold text-white">Friends nearby</h2>
               </div>
-              <span className="flex items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-slate-300 border border-white/[0.08]">
+              <span className="flex items-center gap-1.5 rounded-full bg-surface-100 px-3 py-1.5 text-xs font-semibold text-surface-500 border border-surface-200">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -181,9 +181,9 @@ export default function HomePage() {
 
           {/* About */}
           <section className="glass-card p-5 sm:p-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">About DropIn</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-surface-400">About DropIn</p>
             <h2 className="mt-1 font-display text-xl font-bold text-white">Built for right now</h2>
-            <p className="mt-3 text-sm leading-7 text-slate-400">
+            <p className="mt-3 text-sm leading-7 text-surface-500">
               DropIn is designed for the moment you want to meet, not schedule. Share a vibe,
               see nearby friends, let AI suggest a place, and keep location privacy intact while ETAs update in real time.
             </p>
@@ -195,10 +195,10 @@ export default function HomePage() {
                 { icon: "🔒", label: "Private", desc: "Fuzzy location" },
                 { icon: "🕒", label: "ETAs", desc: "Time not GPS" },
               ].map((feature) => (
-                <div key={feature.label} className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-3 text-center">
+                <div key={feature.label} className="rounded-2xl border border-surface-200 bg-surface-50 p-3 text-center">
                   <span className="text-2xl">{feature.icon}</span>
                   <p className="mt-1 text-xs font-bold text-white">{feature.label}</p>
-                  <p className="text-[10px] text-slate-500">{feature.desc}</p>
+                  <p className="text-[10px] text-surface-400">{feature.desc}</p>
                 </div>
               ))}
             </div>
@@ -209,10 +209,10 @@ export default function HomePage() {
         <aside className="space-y-6 lg:sticky lg:top-20">
           {/* Broadcaster */}
           <section className="glass-card overflow-hidden">
-            <div className="border-b border-white/[0.06] p-5 sm:p-6">
+            <div className="border-b border-surface-200 p-5 sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Broadcast</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-surface-400">Broadcast</p>
                   <h3 className="mt-1 font-display text-xl font-bold text-white">Drop a signal</h3>
                 </div>
                 <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300 border border-emerald-400/20">
@@ -225,7 +225,7 @@ export default function HomePage() {
               {me ? (
                 <SignalBroadcaster userId={me._id} />
               ) : (
-                <p className="text-sm text-slate-400 text-center py-4">Log in to drop a signal</p>
+                <p className="text-sm text-surface-500 text-center py-4">Log in to drop a signal</p>
               )}
             </div>
           </section>
@@ -238,7 +238,7 @@ export default function HomePage() {
       {/* Floating broadcast button — mobile only */}
       <button
         onClick={() => setShowBroadcaster(true)}
-        className="fixed bottom-28 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-ember-500 to-amber-500 shadow-glow-ember transition-all hover:scale-105 active:scale-95 lg:hidden"
+        className="fixed bottom-28 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-amber-500 shadow-brand transition-all hover:scale-105 active:scale-95 lg:hidden"
       >
         <svg className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -249,7 +249,7 @@ export default function HomePage() {
       {showBroadcaster && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm lg:hidden" onClick={() => setShowBroadcaster(false)}>
           <div className="w-full max-w-lg animate-slide-up rounded-t-4xl glass-strong p-6" onClick={(e) => e.stopPropagation()}>
-            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/20" />
+            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-surface-100" />
             <h3 className="mb-4 font-display text-xl font-bold text-white">Drop a signal</h3>
             {me && (
               <SignalBroadcaster
@@ -266,10 +266,10 @@ export default function HomePage() {
 
 function SignalCard({ signal, onDropIn }) {
   return (
-    <article className="group flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 transition-all duration-300 hover:bg-white/[0.05] hover:border-white/[0.1]">
+    <article className="group flex items-center gap-3 rounded-2xl border border-surface-200 bg-surface-50 p-4 transition-all duration-300 hover:bg-surface-50 hover:border-surface-300">
       {/* Avatar */}
       <div className="relative shrink-0">
-        <div className="h-11 w-11 rounded-full bg-gradient-to-br from-amber-300/80 to-rose-500/70 ring-2 ring-white/10 transition-all group-hover:ring-white/20" />
+        <div className="h-11 w-11 rounded-full bg-gradient-to-br from-amber-300/80 to-rose-500/70 ring-2 ring-surface-200 transition-all group-hover:ring-white/20" />
         {signal.isGhost && (
           <span className="absolute -bottom-0.5 -right-0.5 text-xs">👻</span>
         )}
@@ -277,7 +277,7 @@ function SignalCard({ signal, onDropIn }) {
 
       {/* Info */}
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-slate-100 truncate">{signal.userDisplayName || "Friend"}</p>
+        <p className="text-sm font-semibold text-surface-800 truncate">{signal.userDisplayName || "Friend"}</p>
         <div className="mt-1 flex flex-wrap items-center gap-1.5">
           <VibePill vibe={signal.vibe} />
           <TimerBadge expiresAt={signal.expiresAt} />
@@ -297,10 +297,10 @@ function SignalCard({ signal, onDropIn }) {
 
 function HeroSection({ incomingCount, me }) {
   return (
-    <section className="relative overflow-hidden rounded-4xl border border-white/[0.06] bg-white/[0.02] p-6 sm:p-8 lg:p-10">
+    <section className="relative overflow-hidden rounded-4xl border border-surface-200 bg-surface-50 p-6 sm:p-8 lg:p-10">
       {/* Background effects */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute left-0 top-0 h-64 w-64 rounded-full bg-ember-500/10 blur-3xl" />
+        <div className="absolute left-0 top-0 h-64 w-64 rounded-full bg-brand-500/10 blur-3xl" />
         <div className="absolute bottom-0 right-0 h-48 w-48 rounded-full bg-indigo-500/10 blur-3xl" />
       </div>
 
@@ -319,7 +319,7 @@ function HeroSection({ incomingCount, me }) {
             <span className="gradient-text">meet right now</span>.
           </h1>
 
-          <p className="mt-4 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
+          <p className="mt-4 max-w-xl text-sm leading-7 text-surface-500 sm:text-base">
             DropIn helps friends coordinate spontaneous meetups. Broadcast your vibe,
             see who is free, and lock in a spot with AI in seconds.
           </p>
@@ -352,7 +352,7 @@ function HeroSection({ incomingCount, me }) {
               >
                 <div className="flex items-center gap-2">
                   <span className="text-lg">{stat.icon}</span>
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-slate-500">{stat.label}</p>
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-surface-400">{stat.label}</p>
                 </div>
                 <p className="mt-2 font-display text-2xl font-bold text-white">
                   {stat.isNumber ? <AnimatedCounter value={stat.value} /> : stat.value}
@@ -369,7 +369,7 @@ function HeroSection({ incomingCount, me }) {
 function QuickActions({ me }) {
   return (
     <section className="glass-card p-5">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Quick actions</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-surface-400">Quick actions</p>
       <div className="mt-3 space-y-2">
         {me ? (
           <>
@@ -394,11 +394,11 @@ function QuickLink({ href, label, icon }) {
   return (
     <Link
       href={href}
-      className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 transition-all duration-200 hover:bg-white/[0.06] hover:border-white/[0.1] group"
+      className="flex items-center gap-3 rounded-xl border border-surface-200 bg-surface-50 px-4 py-3 transition-all duration-200 hover:bg-surface-100 hover:border-surface-300 group"
     >
       <span className="text-lg transition-transform group-hover:scale-110">{icon}</span>
-      <span className="text-sm font-semibold text-slate-200">{label}</span>
-      <svg className="ml-auto h-4 w-4 text-slate-600 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <span className="text-sm font-semibold text-surface-700">{label}</span>
+      <svg className="ml-auto h-4 w-4 text-surface-400 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
       </svg>
     </Link>

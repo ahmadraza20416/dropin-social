@@ -80,7 +80,7 @@ export function CallOverlay({ type, otherUser, onEnd, incoming, roomId, me }) {
 
   if (status === "incoming") {
     return (
-      <div className="fixed inset-0 z-[100] bg-night-950/95 backdrop-blur-2xl flex flex-col items-center justify-center animate-fade-in p-6 overflow-hidden">
+      <div className="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-2xl flex flex-col items-center justify-center animate-fade-in p-6 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[100px] animate-pulse" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-purple-500/10 rounded-full blur-[80px] animate-pulse" style={{ animationDelay: '1s' }} />
@@ -90,7 +90,7 @@ export function CallOverlay({ type, otherUser, onEnd, incoming, roomId, me }) {
           <div className="relative">
             <div className="absolute inset-0 rounded-full bg-indigo-500/20 animate-ping scale-150" />
             <div className="h-32 w-32 rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 mx-auto mb-8 p-1 shadow-2xl shadow-indigo-500/40 relative">
-              <div className="h-full w-full rounded-full bg-night-900 flex items-center justify-center text-5xl overflow-hidden">
+              <div className="h-full w-full rounded-full bg-slate-900 flex items-center justify-center text-5xl overflow-hidden">
                  {otherUser?.avatarUrl ? <img src={otherUser.avatarUrl} alt="" className="h-full w-full object-cover" /> : "👤"}
               </div>
             </div>
@@ -127,7 +127,7 @@ export function CallOverlay({ type, otherUser, onEnd, incoming, roomId, me }) {
   return (
     <div className="fixed inset-0 z-[100] bg-black flex flex-col animate-fade-in overflow-hidden">
       {status === "connected" ? (
-        <div className="flex-1 relative flex flex-wrap items-center justify-center p-4 gap-4 bg-night-950">
+        <div className="flex-1 relative flex flex-wrap items-center justify-center p-4 gap-4 bg-slate-950">
           
           {/* Remote Streams Grid */}
           <div className={`grid w-full h-full gap-4 ${peers.length <= 1 ? 'grid-cols-1' : 'grid-cols-2'} p-4`}>
@@ -151,17 +151,17 @@ export function CallOverlay({ type, otherUser, onEnd, incoming, roomId, me }) {
           <div className="absolute bottom-24 right-6 w-32 sm:w-48 aspect-[3/4] rounded-2xl overflow-hidden border-2 border-white/10 shadow-2xl z-20 group transition-transform hover:scale-105">
              <VideoBox stream={localStream} displayName="You" isRemote={false} muted={true} />
              {!camActive && (
-               <div className="absolute inset-0 bg-night-800 flex items-center justify-center text-slate-500">
+               <div className="absolute inset-0 bg-slate-800 flex items-center justify-center text-slate-500">
                   <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
                </div>
              )}
           </div>
 
           {/* Control Bar */}
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-4 px-6 py-3 rounded-full bg-night-900/80 backdrop-blur-xl border border-white/10 shadow-2xl z-30">
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-4 px-6 py-3 rounded-full bg-slate-900/80 backdrop-blur-xl border border-white/10 shadow-2xl z-30">
              <button 
                onClick={toggleMic}
-               className={`h-12 w-12 rounded-full flex items-center justify-center transition-all ${micActive ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-rose-500 text-white shadow-glow-rose'}`}
+               className={`h-12 w-12 rounded-full flex items-center justify-center transition-all ${micActive ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-rose-500 text-white shadow-coral'}`}
              >
                {micActive ? (
                  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>
@@ -173,7 +173,7 @@ export function CallOverlay({ type, otherUser, onEnd, incoming, roomId, me }) {
              {isVideo && (
                <button 
                  onClick={toggleCam}
-                 className={`h-12 w-12 rounded-full flex items-center justify-center transition-all ${camActive ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-rose-500 text-white shadow-glow-rose'}`}
+                 className={`h-12 w-12 rounded-full flex items-center justify-center transition-all ${camActive ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-rose-500 text-white shadow-coral'}`}
                >
                  {camActive ? (
                    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
@@ -194,11 +194,11 @@ export function CallOverlay({ type, otherUser, onEnd, incoming, roomId, me }) {
           </div>
         </div>
       ) : (
-        <div className="flex-1 flex flex-col items-center justify-center bg-night-950 p-6 text-center">
+        <div className="flex-1 flex flex-col items-center justify-center bg-slate-950 p-6 text-center">
            <div className="relative mb-10">
              <div className="absolute inset-0 rounded-full bg-indigo-500/10 animate-pulse scale-150" />
              <div className="h-32 w-32 rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-1 animate-pulse shadow-2xl shadow-indigo-500/20 relative">
-               <div className="h-full w-full rounded-full bg-night-900 flex items-center justify-center text-5xl overflow-hidden">
+               <div className="h-full w-full rounded-full bg-slate-900 flex items-center justify-center text-5xl overflow-hidden">
                   {otherUser?.avatarUrl ? <img src={otherUser.avatarUrl} alt="" className="h-full w-full object-cover" /> : "👤"}
                </div>
              </div>
@@ -237,7 +237,7 @@ function VideoBox({ stream, displayName, isRemote, muted = false }) {
   }, [stream])
 
   return (
-    <div className={`relative h-full w-full bg-night-900 rounded-3xl overflow-hidden shadow-inner ${isRemote ? 'animate-scale-in' : ''}`}>
+    <div className={`relative h-full w-full bg-slate-900 rounded-3xl overflow-hidden shadow-inner ${isRemote ? 'animate-scale-in' : ''}`}>
       <video
         ref={videoRef}
         autoPlay

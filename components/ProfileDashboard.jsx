@@ -120,11 +120,11 @@ export function ProfileDashboard({ userId }) {
       <section className="glass-card p-6 sm:p-7">
         <div className="flex items-start gap-5">
           <div className="relative shrink-0">
-            <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-ember-400 to-amber-400 shadow-glow-ember" />
-            <span className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full border-2 border-night-900 bg-emerald-400" />
+            <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-brand-500 to-teal-400 shadow-brand" />
+            <span className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full border-2 border-surface-200 bg-emerald-400" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Your profile</p>
+            <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Your profile</p>
             <h1 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">Circles & settings</h1>
           </div>
         </div>
@@ -141,7 +141,7 @@ export function ProfileDashboard({ userId }) {
       <section className="glass-card p-5 sm:p-6">
         <div className="mb-5 flex items-center justify-between">
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Broadcasts</p>
+            <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Broadcasts</p>
             <h2 className="mt-1 font-display text-xl font-bold text-white">My active signals</h2>
           </div>
           {mySignals.length > 0 && (
@@ -153,17 +153,17 @@ export function ProfileDashboard({ userId }) {
         </div>
 
         {loadingSignals ? (
-          <p className="text-sm text-slate-400">Loading signals...</p>
+          <p className="text-sm text-surface-500">Loading signals...</p>
         ) : mySignals.length > 0 ? (
           <div className="grid gap-3 sm:grid-cols-2">
             {mySignals.map((signal) => (
-              <div key={signal.signalId} className="flex flex-col justify-between rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 transition-all hover:bg-white/[0.04]">
+              <div key={signal.signalId} className="flex flex-col justify-between rounded-2xl border border-surface-200 bg-surface-50 p-4 transition-all hover:bg-white">
                 <div>
                   <div className="flex items-start justify-between">
                     <VibePill vibe={signal.vibe} />
                     <button
                       onClick={() => deleteSignal(signal.signalId)}
-                      className="text-slate-500 hover:text-red-400 transition-colors p-1"
+                      className="text-surface-400 hover:text-red-400 transition-colors p-1"
                       title="Delete signal"
                     >
                       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -175,8 +175,8 @@ export function ProfileDashboard({ userId }) {
                     <p className="text-sm font-semibold text-white">{signal.isGhost ? "Ghost mode" : "Public profile visible"}</p>
                   </div>
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
-                  <p className="text-xs text-slate-400">Expires in</p>
+                <div className="mt-4 flex items-center justify-between border-t border-surface-200 pt-3">
+                  <p className="text-xs text-surface-500">Expires in</p>
                   <TimerBadge expiresAt={signal.expiresAt} />
                 </div>
               </div>
@@ -194,7 +194,7 @@ export function ProfileDashboard({ userId }) {
       {/* Friend tiers */}
       <section className="glass-card p-5 sm:p-6">
         <div className="mb-5">
-          <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Friend tiers</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Friend tiers</p>
           <h2 className="mt-1 font-display text-xl font-bold text-white">Drag between circles</h2>
         </div>
 
@@ -208,11 +208,11 @@ export function ProfileDashboard({ userId }) {
       {/* Privacy & Notifications */}
       <section className="grid gap-4 lg:grid-cols-2">
         <div className="glass-card p-5 sm:p-6">
-          <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Privacy</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Privacy</p>
           <h2 className="mt-1 font-display text-xl font-bold text-white">Location blur</h2>
           <div className="mt-5">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-sm text-slate-300">Blur radius</span>
+              <span className="text-sm text-surface-500">Blur radius</span>
               <span className="text-sm font-bold text-white tabular-nums">{blurRadius}m</span>
             </div>
             <input
@@ -224,14 +224,14 @@ export function ProfileDashboard({ userId }) {
               onChange={(e) => setBlurRadius(Number(e.target.value))}
               className="w-full"
             />
-            <p className="mt-3 text-xs text-slate-500">
+            <p className="mt-3 text-xs text-surface-400">
               Signals reveal fuzzed proximity — never your exact location.
             </p>
           </div>
         </div>
 
         <div className="glass-card p-5 sm:p-6">
-          <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Notifications</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Notifications</p>
           <h2 className="mt-1 font-display text-xl font-bold text-white">Preferences</h2>
           <div className="mt-4 space-y-2">
             <ToggleRow label="Friend signal alerts" icon="📡" checked={notifySignals} onChange={setNotifySignals} />
@@ -243,7 +243,7 @@ export function ProfileDashboard({ userId }) {
 
       {/* Discovery */}
       <section className="glass-card p-5 sm:p-6">
-        <p className="text-xs uppercase tracking-[0.18em] text-slate-500">City layer</p>
+        <p className="text-xs uppercase tracking-[0.18em] text-surface-400">City layer</p>
         <h2 className="mt-1 font-display text-xl font-bold text-white">Public discovery</h2>
 
         <div className="mt-5 flex flex-wrap gap-3">
@@ -266,7 +266,7 @@ export function ProfileDashboard({ userId }) {
             className="input-glow flex-1 !py-3"
           >
             {[1, 3, 5].map((r) => (
-              <option key={r} value={r} className="bg-night-800">{r} km</option>
+              <option key={r} value={r} className="bg-white">{r} km</option>
             ))}
           </select>
           <button
@@ -293,11 +293,11 @@ export function ProfileDashboard({ userId }) {
                       </svg>
                     )}
                   </div>
-                  <p className="mt-1 text-sm text-slate-400 line-clamp-1">{result.publicBio || "Open to a quick hello."}</p>
+                  <p className="mt-1 text-sm text-surface-500 line-clamp-1">{result.publicBio || "Open to a quick hello."}</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     <VibePill vibe={result.vibe} />
-                    <span className="rounded-full bg-white/[0.06] border border-white/[0.08] px-2 py-0.5 text-xs text-slate-300">{result.distanceKm} km</span>
-                    <span className="rounded-full bg-white/[0.06] border border-white/[0.08] px-2 py-0.5 text-xs text-slate-300">Match {result.matchScore}%</span>
+                    <span className="rounded-full bg-surface-100 border border-surface-200 px-2 py-0.5 text-xs text-surface-500">{result.distanceKm} km</span>
+                    <span className="rounded-full bg-surface-100 border border-surface-200 px-2 py-0.5 text-xs text-surface-500">Match {result.matchScore}%</span>
                   </div>
                 </div>
                 <button
@@ -326,8 +326,8 @@ export function ProfileDashboard({ userId }) {
 
 function StatCard({ label, value, suffix = "" }) {
   return (
-    <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 text-center">
-      <p className="text-[10px] uppercase tracking-[0.15em] text-slate-500">{label}</p>
+    <div className="rounded-2xl border border-surface-200 bg-surface-50 p-4 text-center">
+      <p className="text-[10px] uppercase tracking-[0.15em] text-surface-400">{label}</p>
       <p className="mt-1 font-display text-2xl font-bold text-white">
         <AnimatedCounter value={value} suffix={suffix} />
       </p>
@@ -359,8 +359,8 @@ function TierColumn({ tier, friends, onMove }) {
     <div
       className={`min-h-[12rem] rounded-2xl border p-4 transition-all duration-300 ${
         dragOver
-          ? "border-ember-400/40 bg-ember-500/10 scale-[1.01]"
-          : "border-white/[0.06] bg-white/[0.02]"
+          ? "border-brand-400/40 bg-brand-500/10 scale-[1.01]"
+          : "border-surface-200 bg-surface-50"
       }`}
       onDragOver={(e) => { e.preventDefault(); setDragOver(true) }}
       onDragLeave={() => setDragOver(false)}
@@ -369,7 +369,7 @@ function TierColumn({ tier, friends, onMove }) {
       <div className="flex items-center gap-2 mb-3">
         <span>{icons[tier]}</span>
         <h3 className="font-display text-sm font-bold text-white">{titles[tier]}</h3>
-        <span className="ml-auto rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-slate-400">
+        <span className="ml-auto rounded-full bg-surface-100 px-2 py-0.5 text-[10px] text-surface-500">
           {friends.length}
         </span>
       </div>
@@ -379,11 +379,11 @@ function TierColumn({ tier, friends, onMove }) {
             key={friend.id}
             draggable
             onDragStart={(e) => e.dataTransfer.setData("text/plain", friend.id)}
-            className="flex cursor-grab items-center gap-2.5 rounded-xl border border-white/[0.06] bg-night-800/60 px-3 py-2 transition-all duration-200 hover:bg-night-700/60 active:cursor-grabbing active:scale-[0.98]"
+            className="flex cursor-grab items-center gap-2.5 rounded-xl border border-surface-200 bg-white/60 px-3 py-2 transition-all duration-200 hover:bg-surface-100/60 active:cursor-grabbing active:scale-[0.98]"
           >
             <div className="h-7 w-7 rounded-full bg-gradient-to-br from-amber-300/60 to-rose-500/50" />
-            <span className="text-sm text-slate-200 truncate">{friend.name}</span>
-            <svg className="ml-auto h-4 w-4 shrink-0 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <span className="text-sm text-surface-700 truncate">{friend.name}</span>
+            <svg className="ml-auto h-4 w-4 shrink-0 text-surface-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
             </svg>
           </div>
@@ -398,16 +398,16 @@ function ToggleRow({ label, icon, checked, onChange }) {
     <button
       type="button"
       onClick={() => onChange(!checked)}
-      className="flex w-full items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 transition-all duration-200 hover:bg-white/[0.04]"
+      className="flex w-full items-center justify-between rounded-xl border border-surface-200 bg-surface-50 px-4 py-3 transition-all duration-200 hover:bg-white"
     >
       <div className="flex items-center gap-2.5">
         <span>{icon}</span>
-        <span className="text-sm text-slate-200">{label}</span>
+        <span className="text-sm text-surface-700">{label}</span>
       </div>
       <div
         role="switch"
         aria-checked={checked}
-        className={`toggle-track ${checked ? "bg-emerald-400" : "bg-slate-600"}`}
+        className={`toggle-track ${checked ? "bg-emerald-400" : "bg-surface-300"}`}
       >
         <span className={`toggle-thumb ${checked ? "translate-x-6" : "translate-x-1"}`} />
       </div>

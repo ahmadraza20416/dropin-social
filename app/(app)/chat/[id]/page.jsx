@@ -493,7 +493,7 @@ export default function ChatPage() {
   }
 
   if (loading) return <div className="mx-auto max-w-2xl px-4 py-8"><SkeletonLoader variant="card" count={3} /></div>
-  if (!room) return <div className="flex h-[70vh] items-center justify-center text-slate-400">Chat room not found</div>
+  if (!room) return <div className="flex h-[70vh] items-center justify-center text-surface-500">Chat room not found</div>
 
   return (
     <div className="flex flex-col h-[calc(100vh-var(--nav-height))] max-w-4xl mx-auto relative overflow-hidden">
@@ -521,18 +521,18 @@ export default function ChatPage() {
 
       {/* Header */}
       <header className="glass-card !rounded-none !border-x-0 !border-t-0 p-4 flex items-center gap-4 z-10">
-        <button onClick={() => router.back()} className="lg:hidden text-slate-400 p-1">
+        <button onClick={() => router.back()} className="lg:hidden text-surface-500 p-1">
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
         </button>
         <div className="relative shrink-0">
-          <div className="h-10 w-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 ring-2 ring-white/10 flex items-center justify-center font-bold text-white">
+          <div className="h-10 w-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 ring-2 ring-surface-200 flex items-center justify-center font-bold text-white">
             {room?.roomType === "group" ? "👥" : (otherUser?.displayName?.charAt(0) || "👤")}
           </div>
           {room?.roomType === "group" && (
             <div className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-400 text-[8px] font-black uppercase tracking-tighter">ROOM</div>
           )}
           {room?.roomType === "dm" && (
-            <div className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-night-900" />
+            <div className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-surface-50" />
           )}
         </div>
         <div className="flex-1 min-w-0">
@@ -541,14 +541,14 @@ export default function ChatPage() {
               {room?.roomType === "group" ? (room.name || "Group") : (otherUser?.displayName || "Friend")}
             </h2>
             {room?.roomType === "group" && (
-              <span className="shrink-0 h-1.5 w-1.5 rounded-full bg-indigo-500 shadow-glow-indigo" />
+              <span className="shrink-0 h-1.5 w-1.5 rounded-full bg-indigo-500 shadow-glow-sm" />
             )}
           </div>
           <div className="flex items-center gap-1.5">
             <span className={`h-1.5 w-1.5 rounded-full ${connStatus === 'connected' ? 'bg-emerald-500 shadow-glow-teal' : 'bg-amber-500 animate-pulse'}`} />
             <button 
               onClick={() => room?.roomType === 'group' && setShowSettings(true)}
-              className={`text-[10px] uppercase tracking-widest font-bold transition-colors ${room?.roomType === 'group' ? 'text-indigo-400 hover:text-indigo-300' : 'text-slate-400'}`}
+              className={`text-[10px] uppercase tracking-widest font-bold transition-colors ${room?.roomType === 'group' ? 'text-indigo-400 hover:text-indigo-300' : 'text-surface-500'}`}
             >
               {room?.roomType === "group" ? `${room.members?.length} members` : (connStatus === 'connected' ? 'Real-time active' : 'Connecting...')}
             </button>
@@ -556,17 +556,17 @@ export default function ChatPage() {
         </div>
         <div className="flex items-center gap-1.5">
           {room?.roomType === "group" && (
-            <button onClick={() => setShowSettings(true)} className="p-2 text-slate-400 hover:text-white transition-colors">
+            <button onClick={() => setShowSettings(true)} className="p-2 text-surface-500 hover:text-white transition-colors">
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
             </button>
           )}
-          <button onClick={() => initiateCall('voice')} className="p-2 text-slate-400 hover:text-white transition-colors">
+          <button onClick={() => initiateCall('voice')} className="p-2 text-surface-500 hover:text-white transition-colors">
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
           </button>
-          <button onClick={() => initiateCall('video')} className="p-2 text-slate-400 hover:text-white transition-colors">
+          <button onClick={() => initiateCall('video')} className="p-2 text-surface-500 hover:text-white transition-colors">
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
           </button>
-          <button onClick={() => setShowMap(true)} className="p-2 text-slate-400 hover:text-white transition-colors">
+          <button onClick={() => setShowMap(true)} className="p-2 text-surface-500 hover:text-white transition-colors">
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.242-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
           </button>
           <button onClick={triggerVenueVote} disabled={voting} className="btn-secondary !py-2 !px-3 !text-[10px] !font-bold ml-1">
@@ -597,7 +597,7 @@ export default function ChatPage() {
           if (isSystem) {
             return (
               <div key={msg._id || i} className="flex justify-center">
-                <span className="text-[10px] uppercase tracking-widest text-slate-500 bg-white/5 px-3 py-1 rounded-full">{msg.content}</span>
+                <span className="text-[10px] uppercase tracking-widest text-surface-400 bg-surface-50 px-3 py-1 rounded-full">{msg.content}</span>
               </div>
             )
           }
@@ -616,25 +616,25 @@ export default function ChatPage() {
                       const hasVoted = votes[me?._id] === v.name
                       const mapUrl = googleStaticMapUrl(Number(v.lat), Number(v.lng))
                       return (
-                        <div key={idx} className={`bg-white/5 rounded-2xl overflow-hidden border ${hasVoted ? 'border-indigo-500' : 'border-white/5'}`}>
+                        <div key={idx} className={`bg-surface-50 rounded-2xl overflow-hidden border ${hasVoted ? 'border-indigo-500' : 'border-surface-200'}`}>
                           {mapUrl && (
                             <img src={mapUrl} alt={v.name} className="w-full h-24 object-cover opacity-80" />
                           )}
                           <div className="p-3">
                             <div className="flex justify-between items-start">
                               <p className="text-sm font-bold text-white">{v.name}</p>
-                              <span className="text-[10px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-full">
+                              <span className="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">
                                 {v.walkMinutes} min walk
                               </span>
                             </div>
-                            <p className="text-[10px] text-slate-400 mt-1">{v.address}</p>
+                            <p className="text-[10px] text-surface-500 mt-1">{v.address}</p>
                             <p className="text-[10px] text-indigo-300/70 mt-0.5">{v.reason}</p>
                             <button 
                               onClick={() => submitVote(msg._id, v.name)}
                               className={`mt-3 w-full btn-secondary !py-1.5 !text-[10px] flex items-center justify-center gap-2 ${hasVoted ? '!bg-indigo-500 !text-white' : ''}`}
                             >
                               {hasVoted ? "✓ Voted" : "Vote"}
-                              {voteCount > 0 && <span className="bg-white/20 px-1.5 rounded-full">{voteCount}</span>}
+                              {voteCount > 0 && <span className="bg-surface-100 px-1.5 rounded-full">{voteCount}</span>}
                             </button>
                           </div>
                         </div>
@@ -649,7 +649,7 @@ export default function ChatPage() {
           return (
             <div key={msg._id || i} className={`flex flex-col ${isMe ? "items-end" : "items-start"}`}>
               {!isMe && (
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1 ml-1">
+                <span className="text-[10px] font-bold text-surface-400 uppercase tracking-widest mb-1 ml-1">
                   {room?.roomType === "group" 
                     ? room.members?.find(m => String(m._id) === String(msg.senderId))?.displayName || "Someone"
                     : otherUser?.displayName || "Friend"
@@ -660,21 +660,21 @@ export default function ChatPage() {
                 className={`
                   max-w-[80%] relative group
                   ${isSticker || isVoice || isLocation ? "" : "px-4 py-2.5 rounded-2xl text-sm"}
-                  ${isMe ? "bg-ember-500 text-white rounded-tr-none" : "bg-white/10 text-slate-100 rounded-tl-none border border-white/5"}
+                  ${isMe ? "bg-brand-500 text-white rounded-tr-none" : "bg-surface-100 text-surface-800 rounded-tl-none border border-surface-200"}
                   ${isSticker || isImage || isVoice || isLocation ? "!bg-transparent !border-0 !p-0" : ""}
                 `}
                 onDoubleClick={() => setReacting(reacting === msg._id ? null : msg._id)}
               >
-                {isImage && <img src={msg.metadata?.url} alt="" className="rounded-2xl max-w-full h-auto border-2 border-white/10 shadow-lg" />}
+                {isImage && <img src={msg.metadata?.url} alt="" className="rounded-2xl max-w-full h-auto border-2 border-surface-200 shadow-lg" />}
                 {isSticker && <div className="text-6xl animate-bounce-in">{msg.content}</div>}
                 {isVoice && (
-                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/10 border border-white/5">
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-surface-100 border border-surface-200">
                     <span className="text-lg">🎙</span>
                     <audio src={msg.metadata?.url} controls className="h-8 max-w-[200px]" />
                   </div>
                 )}
                 {isLocation && msg.metadata?.lat && msg.metadata?.lng && (
-                  <div className="w-64 overflow-hidden rounded-2xl bg-white/5 border border-white/10">
+                  <div className="w-64 overflow-hidden rounded-2xl bg-surface-50 border border-surface-200">
                     <img 
                       src={googleStaticMapUrl(Number(msg.metadata.lat), Number(msg.metadata.lng))}
                       alt="Shared Location"
@@ -682,7 +682,7 @@ export default function ChatPage() {
                     />
                     <div className="p-3">
                       <p className="text-xs font-bold text-white mb-1">📍 {msg.metadata.placeName || "Shared Location"}</p>
-                      {msg.metadata.address && <p className="mb-2 text-[10px] text-slate-400 line-clamp-2">{msg.metadata.address}</p>}
+                      {msg.metadata.address && <p className="mb-2 text-[10px] text-surface-500 line-clamp-2">{msg.metadata.address}</p>}
                       <button 
                         onClick={() => window.open(`https://www.google.com/maps/search/?api=1&query=${msg.metadata.lat},${msg.metadata.lng}`, '_blank')}
                         className="w-full btn-secondary !py-1.5 !text-[10px]"
@@ -696,7 +696,7 @@ export default function ChatPage() {
 
                 {/* Reaction picker */}
                 {reacting === msg._id && (
-                  <div className="absolute -top-10 left-0 flex gap-1 bg-night-800 rounded-full px-2 py-1 border border-white/10 shadow-xl z-20 animate-scale-in">
+                  <div className="absolute -top-10 left-0 flex gap-1 bg-white rounded-full px-2 py-1 border border-surface-200 shadow-xl z-20 animate-scale-in">
                     {["❤️","😂","👍","😮","😢","🔥"].map(e => (
                       <button key={e} onClick={() => addReaction(msg._id, e)} className="text-lg hover:scale-125 transition-transform px-0.5">{e}</button>
                     ))}
@@ -710,7 +710,7 @@ export default function ChatPage() {
                   {Object.entries(
                     Object.values(reactions).reduce((acc, e) => { acc[e] = (acc[e]||0)+1; return acc }, {})
                   ).map(([emoji, count]) => (
-                    <span key={emoji} className="text-xs bg-white/10 rounded-full px-1.5 py-0.5 border border-white/5">
+                    <span key={emoji} className="text-xs bg-surface-100 rounded-full px-1.5 py-0.5 border border-surface-200">
                       {emoji} {count > 1 && count}
                     </span>
                   ))}
@@ -719,7 +719,7 @@ export default function ChatPage() {
 
               {/* Read receipt */}
               {isMe && (
-                <span className="text-[9px] mt-0.5 mr-1 text-slate-500">
+                <span className="text-[9px] mt-0.5 mr-1 text-surface-400">
                   {readBy.length > 0 ? "✓✓" : "✓"}
                 </span>
               )}
@@ -731,8 +731,8 @@ export default function ChatPage() {
         {/* Typing indicator */}
         {isTyping && (
           <div className="flex items-center gap-2 ml-1">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{otherUser?.displayName}</span>
-            <div className="flex gap-1 px-3 py-2 rounded-2xl bg-white/10 border border-white/5">
+            <span className="text-[10px] font-bold text-surface-400 uppercase tracking-widest">{otherUser?.displayName}</span>
+            <div className="flex gap-1 px-3 py-2 rounded-2xl bg-surface-100 border border-surface-200">
               <span className="h-2 w-2 rounded-full bg-slate-400 animate-bounce" style={{animationDelay:'0ms'}} />
               <span className="h-2 w-2 rounded-full bg-slate-400 animate-bounce" style={{animationDelay:'150ms'}} />
               <span className="h-2 w-2 rounded-full bg-slate-400 animate-bounce" style={{animationDelay:'300ms'}} />
@@ -743,21 +743,21 @@ export default function ChatPage() {
 
       {/* Stickers */}
       {showStickers && (
-        <div className="absolute bottom-20 left-4 right-4 glass-strong p-4 rounded-3xl z-20 animate-fade-in-up border border-white/10 shadow-2xl">
-          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3">Stickers</p>
+        <div className="absolute bottom-20 left-4 right-4 glass-strong p-4 rounded-3xl z-20 animate-fade-in-up border border-surface-200 shadow-2xl">
+          <p className="text-[10px] font-bold text-surface-400 uppercase tracking-widest mb-3">Stickers</p>
           <div className="grid grid-cols-8 gap-2">
             {["🔥","👋","❤️","🤣","✨","📍","🎉","💯","😎","🙏","💪","🤝","☕","🍕","🎵","🌙","🫶","👀","🥳","😤","🤩","💀","🦋","🌈"].map((emoji, i) => (
-              <button key={i} onClick={() => sendMessage({ content: emoji, msgType: "sticker" })} className="h-10 flex items-center justify-center text-2xl hover:scale-125 transition-transform rounded-lg hover:bg-white/10">{emoji}</button>
+              <button key={i} onClick={() => sendMessage({ content: emoji, msgType: "sticker" })} className="h-10 flex items-center justify-center text-2xl hover:scale-125 transition-transform rounded-lg hover:bg-surface-100">{emoji}</button>
             ))}
           </div>
         </div>
       )}
       <footer className="p-4 glass-card !rounded-none !border-x-0 !border-b-0 flex items-center gap-2">
         <input type="file" accept="image/*" hidden ref={fileInputRef} onChange={handleImageUpload} />
-        <button onClick={() => fileInputRef.current?.click()} className="p-2 text-slate-400 hover:text-indigo-400 transition-colors">
+        <button onClick={() => fileInputRef.current?.click()} className="p-2 text-surface-500 hover:text-indigo-400 transition-colors">
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
         </button>
-        <button onClick={() => setShowStickers(!showStickers)} className={`p-2 transition-colors ${showStickers ? "text-indigo-400" : "text-slate-400 hover:text-indigo-400"}`}>
+        <button onClick={() => setShowStickers(!showStickers)} className={`p-2 transition-colors ${showStickers ? "text-indigo-400" : "text-surface-500 hover:text-indigo-400"}`}>
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
         </button>
         {/* Voice recording */}
@@ -766,7 +766,7 @@ export default function ChatPage() {
           onMouseUp={stopVoiceRecording}
           onTouchStart={startVoiceRecording}
           onTouchEnd={stopVoiceRecording}
-          className={`p-2 transition-colors ${recording ? 'text-red-400 animate-pulse' : 'text-slate-400 hover:text-indigo-400'}`}
+          className={`p-2 transition-colors ${recording ? 'text-red-400 animate-pulse' : 'text-surface-500 hover:text-indigo-400'}`}
         >
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>
         </button>
@@ -780,11 +780,11 @@ export default function ChatPage() {
 
       {/* Hangout Success Overlay */}
       {hangout && (
-        <div className="absolute inset-0 z-[100] flex items-center justify-center bg-night-900/80 backdrop-blur-md animate-fade-in">
+        <div className="absolute inset-0 z-[100] flex items-center justify-center bg-surface-1000 backdrop-blur-md animate-fade-in">
           <div className="text-center p-8 glass-strong rounded-4xl border border-indigo-500/30 animate-scale-in max-w-sm">
             <div className="text-6xl mb-6">✨ 🤝 ✨</div>
             <h2 className="text-3xl font-black text-white mb-2">It&apos;s a Match!</h2>
-            <p className="text-slate-400 mb-8">
+            <p className="text-surface-500 mb-8">
               Both of you agreed on <span className="text-indigo-400 font-bold">{hangout.venueName}</span>.
             </p>
             <div className="space-y-3">
@@ -807,8 +807,8 @@ export default function ChatPage() {
 
       {/* Group Settings Modal */}
       {showSettings && room?.roomType === "group" && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-night-900/80 backdrop-blur-md animate-fade-in" onClick={() => setShowSettings(false)}>
-          <div className="glass-strong rounded-4xl border border-white/10 p-6 w-full max-w-sm mx-4 animate-scale-in" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-surface-1000 backdrop-blur-md animate-fade-in" onClick={() => setShowSettings(false)}>
+          <div className="glass-strong rounded-4xl border border-surface-200 p-6 w-full max-w-sm mx-4 animate-scale-in" onClick={e => e.stopPropagation()}>
             <div className="text-center">
               <div className="text-4xl mb-4">⚙️</div>
               <h3 className="text-xl font-bold text-white mb-6 text-left ml-1">Group Settings</h3>
@@ -816,7 +816,7 @@ export default function ChatPage() {
               <div className="space-y-6">
                 {/* Rename Section */}
                 <form onSubmit={handleRenameGroup} className="text-left">
-                  <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 block ml-1">Group Name</label>
+                  <label className="text-[10px] font-bold text-surface-400 uppercase tracking-widest mb-1.5 block ml-1">Group Name</label>
                   <div className="flex gap-2">
                     <input
                       value={newGroupName}
@@ -836,9 +836,9 @@ export default function ChatPage() {
 
                 {/* Invite Link Section */}
                 <div className="text-left">
-                  <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 block ml-1">Invite Friends</label>
-                  <div className="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-3">
-                    <p className="text-xs text-slate-400 truncate flex-1">
+                  <label className="text-[10px] font-bold text-surface-400 uppercase tracking-widest mb-1.5 block ml-1">Invite Friends</label>
+                  <div className="bg-surface-50 border border-surface-200 rounded-2xl p-3 flex items-center justify-between gap-3">
+                    <p className="text-xs text-surface-500 truncate flex-1">
                       {typeof window !== 'undefined' ? `${window.location.origin}/join/${room.inviteCode}` : `/join/${room.inviteCode}`}
                     </p>
                     <button 
@@ -856,17 +856,17 @@ export default function ChatPage() {
 
                 {/* Members Section */}
                 <div className="text-left">
-                  <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 block ml-1">Members ({room.members?.length})</label>
+                  <label className="text-[10px] font-bold text-surface-400 uppercase tracking-widest mb-1.5 block ml-1">Members ({room.members?.length})</label>
                   <div className="space-y-3 max-h-40 overflow-y-auto scrollbar-hide pr-1">
                     {room.members?.map(m => (
                       <div key={m._id} className="flex items-center justify-between group/member">
                         <div className="flex items-center gap-2">
-                          <div className="h-7 w-7 rounded-full bg-white/10 border border-white/5 flex items-center justify-center text-[10px] font-bold text-white overflow-hidden shrink-0">
+                          <div className="h-7 w-7 rounded-full bg-surface-100 border border-surface-200 flex items-center justify-center text-[10px] font-bold text-white overflow-hidden shrink-0">
                             {m.avatarUrl ? <img src={m.avatarUrl} alt="" className="h-full w-full object-cover" /> : m.displayName?.charAt(0)}
                           </div>
                           <div className="min-w-0">
-                            <p className="text-sm text-slate-200 truncate leading-none mb-0.5">{m.displayName} {String(m._id) === String(me?._id) && "(You)"}</p>
-                            <p className="text-[9px] text-slate-500 font-medium truncate italic leading-none">@{m.username || 'member'}</p>
+                            <p className="text-sm text-surface-700 truncate leading-none mb-0.5">{m.displayName} {String(m._id) === String(me?._id) && "(You)"}</p>
+                            <p className="text-[9px] text-surface-400 font-medium truncate italic leading-none">@{m.username || 'member'}</p>
                           </div>
                         </div>
                         {/* Remove button: only creator can see it, and can't remove themselves */}
@@ -884,11 +884,11 @@ export default function ChatPage() {
                 </div>
 
                 {/* Add Member Section */}
-                <div className="text-left pt-2 border-t border-white/5">
-                  <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 block ml-1">Add Member</label>
+                <div className="text-left pt-2 border-t border-surface-200">
+                  <label className="text-[10px] font-bold text-surface-400 uppercase tracking-widest mb-1.5 block ml-1">Add Member</label>
                   <form onSubmit={handleAddMember} className="flex gap-2">
                     <div className="relative flex-1">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs font-bold">@</span>
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-surface-400 text-xs font-bold">@</span>
                       <input
                         value={addMemberInput}
                         onChange={(e) => setAddMemberInput(e.target.value)}

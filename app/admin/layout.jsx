@@ -37,10 +37,12 @@ export default function AdminLayout({ children }) {
   if (!me) return null
 
   const navItems = [
+    { id: 'overview', label: 'OVERVIEW', href: "/admin", icon: '◉' },
     { id: 'users', label: 'USER_DATABASE', href: "/admin/users", icon: '◉' },
     { id: 'signals', label: 'SIGNAL_CORE', href: "/admin/signals", icon: '◎' },
     { id: 'chats', label: 'COMMS_AUDIT', href: "/admin/chats", icon: '◑' },
-    { id: 'settings', label: 'SYSTEM_CONFIG', href: "/admin/settings", icon: '◈' },
+    { id: 'reports', label: 'REPORTS', href: "/admin/reports", icon: '◈' },
+    { id: 'safety', label: 'SAFETY_CONFIG', href: "/admin/safety", icon: '◈' },
   ]
 
   return (

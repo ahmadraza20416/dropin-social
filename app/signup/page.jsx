@@ -46,7 +46,7 @@ export default function SignupPage() {
         backgroundImage: `
           radial-gradient(ellipse 70% 50% at 70% 30%, rgba(99, 102, 241, 0.08), transparent 60%),
           radial-gradient(ellipse 50% 40% at 30% 70%, rgba(239, 95, 31, 0.06), transparent 50%),
-          linear-gradient(160deg, #0f121a 0%, #131824 40%, #0f121a 100%)
+          linear-gradient(160deg, #f7f9fc 0%, #f1f5fb 40%, #f7f9fc 100%)
         `,
       }}
     >
@@ -59,7 +59,7 @@ export default function SignupPage() {
             </svg>
           </div>
           <h1 className="font-display text-3xl font-bold text-white">Join DropIn</h1>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-surface-500">
             Set up your profile and start sharing quick hangout signals with friends.
           </p>
         </div>
@@ -67,22 +67,22 @@ export default function SignupPage() {
         <section className="glass-strong rounded-4xl p-6 sm:p-8">
           <form className="space-y-4" onSubmit={handleSignup}>
             <div>
-              <label htmlFor="signup-name" className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Full name</label>
+              <label htmlFor="signup-name" className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-surface-400">Full name</label>
               <input id="signup-name" value={name} onChange={(e) => setName(e.target.value)} className="input-glow w-full" placeholder="Your name" required autoComplete="name" />
             </div>
 
             <div>
-              <label htmlFor="signup-email" className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Email</label>
+              <label htmlFor="signup-email" className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-surface-400">Email</label>
               <input id="signup-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="input-glow w-full" placeholder="you@example.com" required autoComplete="email" />
             </div>
 
             <div>
-              <label htmlFor="signup-phone" className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Phone <span className="text-slate-600">(optional)</span></label>
+              <label htmlFor="signup-phone" className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-surface-400">Phone <span className="text-surface-400">(optional)</span></label>
               <input id="signup-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="input-glow w-full" placeholder="+1 (555) 123-4567" autoComplete="tel" />
             </div>
 
             <div>
-              <label htmlFor="signup-password" className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Password</label>
+              <label htmlFor="signup-password" className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-surface-400">Password</label>
               <div className="relative">
                 <input
                   id="signup-password"
@@ -98,7 +98,7 @@ export default function SignupPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 hover:text-surface-500 transition-colors"
                   tabIndex={-1}
                 >
                   <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -124,7 +124,7 @@ export default function SignupPage() {
                         className={`h-1 flex-1 rounded-full transition-all duration-300 ${
                           level <= passwordStrength.level
                             ? passwordStrength.color
-                            : "bg-white/10"
+                            : "bg-surface-100"
                         }`}
                       />
                     ))}
@@ -158,9 +158,9 @@ export default function SignupPage() {
           )}
         </section>
 
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-surface-400">
           Already have an account?{" "}
-          <Link href="/login" className="font-semibold text-white underline underline-offset-4 transition-colors hover:text-ember-300">
+          <Link href="/login" className="font-semibold text-white underline underline-offset-4 transition-colors hover:text-brand-400">
             Log in
           </Link>
         </p>

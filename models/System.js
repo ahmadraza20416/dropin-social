@@ -37,19 +37,7 @@ const RatingSchema = new mongoose.Schema({
   comment: String,
 }, { timestamps: true })
 
-const EtaTrackingSchema = new mongoose.Schema({
-  roomId: { type: mongoose.Schema.Types.ObjectId, ref: 'ChatRoom' },
-  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-  currentLat: Number,
-  currentLng: Number,
-  etaMinutes: Number,
-  travelMode: { type: String, default: 'walking' },
-  arrived: { type: Boolean, default: false },
-  lastUpdated: { type: Date, default: Date.now }
-}, { timestamps: true })
-
 export const AppSettings = mongoose.models.AppSettings || mongoose.model('AppSettings', AppSettingsSchema)
 export const Report = mongoose.models.Report || mongoose.model('Report', ReportSchema)
 export const AiLog = mongoose.models.AiLog || mongoose.model('AiLog', AiLogSchema)
 export const Rating = mongoose.models.Rating || mongoose.model('Rating', RatingSchema)
-export const EtaTracking = mongoose.models.EtaTracking || mongoose.model('EtaTracking', EtaTrackingSchema)

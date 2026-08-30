@@ -10,11 +10,11 @@ const FriendRadar = dynamic(
     loading: () => (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3">
         <div className="relative h-16 w-16">
-          <div className="absolute inset-0 rounded-full border-2 border-indigo-500/20" />
+          <div className="absolute inset-0 rounded-full border-2 border-indigo-200" />
           <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-indigo-500" />
-          <div className="absolute inset-3 animate-spin rounded-full border-2 border-transparent border-t-ember-400" style={{ animationDirection: "reverse", animationDuration: "1.5s" }} />
+          <div className="absolute inset-3 animate-spin rounded-full border-2 border-transparent border-t-brand-400" style={{ animationDirection: "reverse", animationDuration: "1.5s" }} />
         </div>
-        <p className="text-sm text-slate-500">Loading radar...</p>
+        <p className="text-sm text-surface-500">Loading radar...</p>
       </div>
     ),
   }
@@ -60,11 +60,11 @@ export default function RadarPage() {
     return (
       <div className="flex min-h-[70vh] items-center justify-center px-5">
         <div className="text-center animate-fade-in-up">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-500/15 text-2xl">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-100/70 text-2xl">
             📍
           </div>
-          <h2 className="font-display text-xl font-bold text-white">Location unavailable</h2>
-          <p className="mt-2 text-sm text-slate-400">{error}</p>
+          <h2 className="font-display text-xl font-bold text-surface-900">Location unavailable</h2>
+          <p className="mt-2 text-sm text-surface-500">{error}</p>
           <button
             onClick={() => window.location.reload()}
             className="btn-secondary mt-5"
@@ -80,12 +80,12 @@ export default function RadarPage() {
     return (
       <div className="flex min-h-[70vh] flex-col items-center justify-center gap-3">
         <div className="relative h-16 w-16">
-          <div className="absolute inset-0 animate-pulse-ring rounded-full bg-indigo-500/20" />
-          <div className="relative flex h-full w-full items-center justify-center rounded-full bg-indigo-500/15 text-2xl">
+          <div className="absolute inset-0 animate-pulse-ring rounded-full bg-indigo-100/70" />
+          <div className="relative flex h-full w-full items-center justify-center rounded-full bg-indigo-100/70 text-2xl">
             📍
           </div>
         </div>
-        <p className="text-sm text-slate-500">Loading radar...</p>
+        <p className="text-sm text-surface-500">Loading radar...</p>
       </div>
     )
   }

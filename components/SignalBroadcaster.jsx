@@ -98,7 +98,7 @@ export function SignalBroadcaster({ userId, onSignalCreated }) {
     <section className="space-y-5">
       {/* Vibe Selector */}
       <div>
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">What is the vibe?</p>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-surface-500">What is the vibe?</p>
         <div className="flex flex-wrap gap-3">
           {VIBES.map((v) => (
             <VibeIcon
@@ -115,7 +115,7 @@ export function SignalBroadcaster({ userId, onSignalCreated }) {
 
       {/* Time Window */}
       <div>
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">How long are you free?</p>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-surface-500">How long are you free?</p>
         <div className="flex gap-2">
           {WINDOWS.map((w) => (
             <button
@@ -126,8 +126,8 @@ export function SignalBroadcaster({ userId, onSignalCreated }) {
               className={`
                 flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-300 ease-spring
                 ${windowMinutes === w
-                  ? "bg-white text-night-900 shadow-lg scale-[1.02]"
-                  : "border border-white/10 bg-white/[0.03] text-slate-300 hover:bg-white/[0.06]"
+                  ? "bg-surface-900 text-white shadow-soft-md scale-[1.02]"
+                  : "border border-surface-200 bg-white text-surface-600 hover:bg-surface-50"
                 }
                 disabled:cursor-not-allowed disabled:opacity-50
               `}
@@ -140,7 +140,7 @@ export function SignalBroadcaster({ userId, onSignalCreated }) {
 
       {/* Radius */}
       <div>
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Search radius</p>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-surface-500">Search radius</p>
         <div className="flex gap-2">
           {RADII.map((r) => (
             <button
@@ -151,8 +151,8 @@ export function SignalBroadcaster({ userId, onSignalCreated }) {
               className={`
                 flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-300 ease-spring
                 ${radius === r
-                  ? "bg-white text-night-900 shadow-lg scale-[1.02]"
-                  : "border border-white/10 bg-white/[0.03] text-slate-300 hover:bg-white/[0.06]"
+                  ? "bg-surface-900 text-white shadow-soft-md scale-[1.02]"
+                  : "border border-surface-200 bg-white text-surface-600 hover:bg-surface-50"
                 }
                 disabled:cursor-not-allowed disabled:opacity-50
               `}
@@ -189,8 +189,8 @@ export function SignalBroadcaster({ userId, onSignalCreated }) {
       {isPublic && (
         <div className="animate-fade-in-up">
           <div className="flex items-center justify-between mb-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Public bio</p>
-            <span className="text-xs tabular-nums text-slate-500">{publicBio.length}/140</span>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-surface-500">Public bio</p>
+            <span className="text-xs tabular-nums text-surface-400">{publicBio.length}/140</span>
           </div>
           <textarea
             value={publicBio}
@@ -210,7 +210,7 @@ export function SignalBroadcaster({ userId, onSignalCreated }) {
           <button
             type="button"
             onClick={cancelCountdown}
-            className="w-full rounded-2xl border-2 border-ember-400/50 bg-ember-500/10 px-5 py-4 font-display text-lg font-bold text-ember-300 transition-all hover:bg-ember-500/20"
+            className="w-full rounded-2xl border-2 border-brand-400/50 bg-brand-50 px-5 py-4 font-display text-lg font-bold text-brand-700 transition-all hover:bg-brand-100"
           >
             <span className="flex items-center justify-center gap-3">
               <CountdownRing seconds={countdown} total={5} />
@@ -219,7 +219,7 @@ export function SignalBroadcaster({ userId, onSignalCreated }) {
           </button>
         </div>
       ) : success ? (
-        <div className="flex items-center justify-center gap-2 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 py-4 text-emerald-300 font-display font-bold animate-bounce-in">
+        <div className="flex items-center justify-center gap-2 rounded-2xl bg-emerald-50 border border-emerald-200 py-4 text-emerald-700 font-display font-bold animate-bounce-in">
           <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
           </svg>
@@ -252,7 +252,7 @@ export function SignalBroadcaster({ userId, onSignalCreated }) {
       )}
 
       {error && (
-        <p className="animate-fade-in text-sm text-red-400 text-center">
+        <p className="animate-fade-in text-sm text-red-600 text-center">
           {error}
         </p>
       )}
@@ -269,23 +269,23 @@ function ToggleSwitch({ label, description, icon, checked, onChange, activeColor
       className={`
         flex w-full items-center justify-between rounded-2xl border px-4 py-3 transition-all duration-300
         ${checked
-          ? "border-white/15 bg-white/[0.06]"
-          : "border-white/[0.06] bg-white/[0.02]"
+          ? "border-brand-200 bg-brand-50/60"
+          : "border-surface-200 bg-white"
         }
-        ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:bg-white/[0.05]"}
+        ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:bg-surface-50"}
       `}
     >
       <div className="flex items-center gap-3">
         <span className="text-lg">{icon}</span>
         <div className="text-left">
-          <p className="text-sm font-semibold text-slate-100">{label}</p>
-          {description && <p className="text-xs text-slate-500">{description}</p>}
+          <p className="text-sm font-semibold text-surface-800">{label}</p>
+          {description && <p className="text-xs text-surface-500">{description}</p>}
         </div>
       </div>
       <div
         role="switch"
         aria-checked={checked}
-        className={`toggle-track ${checked ? activeColor : "bg-slate-600"}`}
+        className={`toggle-track ${checked ? activeColor : "bg-surface-300"}`}
       >
         <span className={`toggle-thumb ${checked ? "translate-x-6" : "translate-x-1"}`} />
       </div>

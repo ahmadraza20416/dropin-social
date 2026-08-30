@@ -43,7 +43,7 @@ export default function LoginPage() {
         backgroundImage: `
           radial-gradient(ellipse 70% 50% at 30% 30%, rgba(239, 95, 31, 0.08), transparent 60%),
           radial-gradient(ellipse 50% 40% at 70% 70%, rgba(99, 102, 241, 0.08), transparent 50%),
-          linear-gradient(160deg, #0f121a 0%, #131824 40%, #0f121a 100%)
+          linear-gradient(160deg, #f7f9fc 0%, #f1f5fb 40%, #f7f9fc 100%)
         `,
       }}
     >
@@ -52,7 +52,7 @@ export default function LoginPage() {
         <div className="mb-8 text-center flex flex-col items-center">
           <img src="/logo.png" alt="DropIn Logo" className="h-24 w-auto object-contain mb-2" />
           <h1 className="font-display text-3xl font-bold text-white">Welcome back</h1>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-surface-500">
             Sign in to broadcast signals, see live ETAs, and join spontaneous hangouts.
           </p>
         </div>
@@ -61,7 +61,7 @@ export default function LoginPage() {
           <form className="space-y-4" onSubmit={handleLogin}>
             {/* Email */}
             <div>
-              <label htmlFor="login-email" className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+              <label htmlFor="login-email" className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-surface-400">
                 Email
               </label>
               <input
@@ -78,7 +78,7 @@ export default function LoginPage() {
 
             {/* Password */}
             <div>
-              <label htmlFor="login-password" className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+              <label htmlFor="login-password" className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-surface-400">
                 Password
               </label>
               <div className="relative">
@@ -95,7 +95,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 hover:text-surface-500 transition-colors"
                   tabIndex={-1}
                 >
                   {showPassword ? (
@@ -136,9 +136,9 @@ export default function LoginPage() {
           )}
         </section>
 
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-surface-400">
           New here?{" "}
-          <Link href="/signup" className="font-semibold text-white underline underline-offset-4 transition-colors hover:text-ember-300">
+          <Link href="/signup" className="font-semibold text-white underline underline-offset-4 transition-colors hover:text-brand-400">
             Create an account
           </Link>
         </p>

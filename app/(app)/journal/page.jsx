@@ -43,9 +43,9 @@ export default function JournalPage() {
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
       {/* Header */}
       <section className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Your story</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-surface-400">Your story</p>
         <h1 className="mt-1 font-display text-3xl font-bold text-white">Journal</h1>
-        <p className="mt-2 text-sm text-slate-400">Every spontaneous hangout, captured with AI-generated memories.</p>
+        <p className="mt-2 text-sm text-surface-500">Every spontaneous hangout, captured with AI-generated memories.</p>
       </section>
 
       {loading ? (
@@ -60,7 +60,7 @@ export default function JournalPage() {
       ) : (
         <div className="relative">
           {/* Timeline line */}
-          <div className="absolute left-5 top-0 bottom-0 w-px bg-gradient-to-b from-indigo-500/30 via-ember-400/20 to-transparent sm:left-6" />
+          <div className="absolute left-5 top-0 bottom-0 w-px bg-gradient-to-b from-indigo-500/30 via-brand-400/20 to-transparent sm:left-6" />
 
           <div className="space-y-6 stagger-children">
             {hangouts.map((hangout, index) => (
@@ -88,9 +88,9 @@ function MemoryCard({ hangout, index }) {
     <article className="relative pl-12 sm:pl-14">
       {/* Timeline dot */}
       <div className="absolute left-3.5 top-6 z-10 sm:left-4.5">
-        <div className="flex h-4 w-4 items-center justify-center rounded-full bg-night-900 ring-4 ring-night-900">
+        <div className="flex h-4 w-4 items-center justify-center rounded-full bg-surface-50 ring-4 ring-surface-50">
           <div className={`h-2.5 w-2.5 rounded-full ${
-            index === 0 ? "bg-ember-400 shadow-glow-ember" : "bg-white/30"
+            index === 0 ? "bg-brand-400 shadow-brand" : "bg-white/30"
           }`} />
         </div>
       </div>
@@ -98,21 +98,21 @@ function MemoryCard({ hangout, index }) {
       <div className="glass-card p-5 sm:p-6">
         {/* Date */}
         <div className="flex items-center justify-between gap-3 mb-3">
-          <p className="text-xs text-slate-500">{formattedDate}</p>
-          <span className="rounded-full bg-white/[0.06] border border-white/[0.08] px-2.5 py-1 text-[10px] text-slate-400">
+          <p className="text-xs text-surface-400">{formattedDate}</p>
+          <span className="rounded-full bg-surface-100 border border-surface-200 px-2.5 py-1 text-[10px] text-surface-500">
             {daysText}
           </span>
         </div>
 
         {/* Venue */}
         <h3 className="font-display text-lg font-bold text-white">{hangout.venueName}</h3>
-        <p className="mt-0.5 text-sm text-slate-500">{hangout.venueAddress}</p>
+        <p className="mt-0.5 text-sm text-surface-400">{hangout.venueAddress}</p>
 
         {/* Tags */}
         <div className="mt-3 flex flex-wrap gap-1.5">
           <VibePill vibe={hangout.vibe} />
           {hangout.members?.map((m, i) => (
-            <span key={i} className="rounded-full bg-white/[0.06] border border-white/[0.08] px-2 py-0.5 text-xs text-slate-300">
+            <span key={i} className="rounded-full bg-surface-100 border border-surface-200 px-2 py-0.5 text-xs text-surface-500">
               {m.displayName}
             </span>
           ))}

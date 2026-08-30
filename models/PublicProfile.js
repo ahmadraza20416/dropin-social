@@ -13,6 +13,7 @@ const PublicProfileSchema = new mongoose.Schema(
     minPartnerAge: Number,
     maxPartnerAge: Number,
     verifiedOnly: { type: Boolean, default: false },
+    privacyBlurKm: { type: Number, default: 0.4, min: 0.1, max: 2 },
   },
   { timestamps: true }
 )

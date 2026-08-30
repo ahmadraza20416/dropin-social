@@ -6,17 +6,23 @@ import { EtaTracker } from "@/components/EtaTracker"
 import { VibePill } from "@/components/VibeIcon"
 import { SkeletonLoader } from "@/components/SkeletonLoader"
 
-const DEMO_USER_ID = "661111111111111111111111"
-
 export default function HangoutPage() {
   const params = useParams()
   const hangoutId = params?.id
 
   const [hangout, setHangout] = useState(null)
+  const [me, setMe] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
   const [ending, setEnding] = useState(false)
   const [allArrived, setAllArrived] = useState(false)
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((d) => { if (d.ok && d.user) setMe(d.user) })
+      .catch(() => {})
+  }, [])
 
   const loadHangout = useCallback(async () => {
     if (!hangoutId) return
@@ -101,7 +107,7 @@ export default function HangoutPage() {
             ⚠️
           </div>
           <h2 className="font-display text-xl font-bold text-white">Cannot load hangout</h2>
-          <p className="mt-2 text-sm text-slate-400">{error}</p>
+          <p className="mt-2 text-sm text-surface-500">{error}</p>
           <button onClick={loadHangout} className="btn-secondary mt-5">Retry</button>
         </div>
       </div>
@@ -120,11 +126,11 @@ export default function HangoutPage() {
       <section className="glass-card mt-4 p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Meeting spot</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-surface-400">Meeting spot</p>
             <h1 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl truncate">
               {hangout.venue?.name || "Your hangout spot"}
             </h1>
-            <p className="mt-2 text-sm text-slate-400 truncate">{hangout.venue?.address}</p>
+            <p className="mt-2 text-sm text-surface-500 truncate">{hangout.venue?.address}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {hangout.vibe && <VibePill vibe={hangout.vibe} />}
               <a
@@ -160,8 +166,8 @@ export default function HangoutPage() {
           <div className="flex items-start gap-3">
             <span className="text-lg">🤖</span>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-200">AI recommendation</p>
-              <p className="mt-1 text-sm leading-relaxed text-white/90">{hangout.aiReason}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-600">AI recommendation</p>
+              <p className="mt-1 text-sm leading-relaxed text-surface-700">{hangout.aiReason}</p>
             </div>
           </div>
         </section>
@@ -171,7 +177,7 @@ export default function HangoutPage() {
       <div className="mt-4">
         <EtaTracker
           hangoutId={hangout.id}
-          currentUserId={DEMO_USER_ID}
+          currentUserId={me?._id}
           initialMembers={hangout.members || []}
           onAllArrivedChange={setAllArrived}
         />
@@ -179,12 +185,12 @@ export default function HangoutPage() {
 
       {/* Memory card */}
       {hangout.aiMemory && (
-        <section className="mt-4 rounded-3xl border border-amber-300/20 bg-gradient-to-br from-amber-500/10 to-orange-500/5 p-5 animate-fade-in-up">
+        <section className="mt-4 rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50 p-5 animate-fade-in-up">
           <div className="flex items-start gap-3">
             <span className="text-lg">✨</span>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-300">Memory card</p>
-              <p className="mt-2 text-sm italic leading-relaxed text-amber-100/90">{hangout.aiMemory}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-700">Memory card</p>
+              <p className="mt-2 text-sm italic leading-relaxed text-amber-800">{hangout.aiMemory}</p>
             </div>
           </div>
         </section>
@@ -235,8 +241,8 @@ function ProgressSteps({ hangout, allArrived }) {
           <div className="flex flex-col items-center gap-1.5">
             <div className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-all duration-500 ${
               step.done
-                ? "bg-emerald-400 text-night-900 shadow-glow-teal scale-100"
-                : "border border-white/20 bg-white/5 text-slate-500 scale-90"
+                ? "bg-emerald-400 text-surface-900 shadow-glow-teal scale-100"
+                : "border border-surface-200 bg-surface-50 text-surface-400 scale-90"
             }`}>
               {step.done ? (
                 <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
@@ -244,12 +250,12 @@ function ProgressSteps({ hangout, allArrived }) {
                 </svg>
               ) : i + 1}
             </div>
-            <span className={`text-[10px] font-semibold ${step.done ? "text-emerald-300" : "text-slate-600"}`}>
+            <span className={`text-[10px] font-semibold ${step.done ? "text-emerald-300" : "text-surface-400"}`}>
               {step.label}
             </span>
           </div>
           {i < steps.length - 1 && (
-            <div className={`mx-1 h-0.5 w-6 rounded-full transition-all duration-500 sm:w-12 ${step.done ? "bg-emerald-400/60" : "bg-white/10"}`} />
+            <div className={`mx-1 h-0.5 w-6 rounded-full transition-all duration-500 sm:w-12 ${step.done ? "bg-emerald-400/60" : "bg-surface-100"}`} />
           )}
         </div>
       ))}

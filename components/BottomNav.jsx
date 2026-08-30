@@ -72,11 +72,11 @@ export function BottomNav() {
                     href={item.href}
                     id={`nav-${item.label.toLowerCase()}`}
                     className={`
-                      group flex flex-col items-center gap-0.5 rounded-xl px-2 py-2
+                      group relative flex flex-col items-center gap-0.5 rounded-xl px-2 py-2
                       transition-all duration-300 ease-spring
                       ${isActive
-                        ? "bg-white/10 text-white"
-                        : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
+                        ? "bg-brand-50 text-brand-600"
+                        : "text-surface-400 hover:bg-surface-100 hover:text-surface-600"
                       }
                     `}
                   >
@@ -85,7 +85,7 @@ export function BottomNav() {
                     </span>
                     <span className="text-[10px] font-semibold tracking-wide">{item.label}</span>
                     {isActive && (
-                      <span className="absolute -bottom-0.5 h-0.5 w-4 rounded-full bg-ember-400 animate-scale-in" />
+                      <span className="absolute -bottom-0.5 h-0.5 w-4 rounded-full bg-brand-500 animate-scale-in" />
                     )}
                   </Link>
                 </li>
@@ -103,17 +103,17 @@ export function SideNav() {
 
   return (
     <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 lg:z-40">
-      <div className="flex h-full flex-col gap-2 border-r border-white/[0.06] bg-night-900/50 px-4 py-6 backdrop-blur-xl">
+      <div className="flex h-full flex-col gap-2 border-r border-surface-200 bg-white/70 px-4 py-6 backdrop-blur-xl">
         {/* Logo */}
         <Link href="/home" className="mb-6 flex items-center gap-3 px-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-ember-400 to-amber-400 shadow-glow-ember">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-teal-400 shadow-brand">
             <svg className="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
             </svg>
           </div>
           <div>
-            <p className="font-display text-lg font-bold text-white">DropIn</p>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500">Hang out now</p>
+            <p className="font-display text-lg font-bold text-surface-900">DropIn</p>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-surface-400">Hang out now</p>
           </div>
         </Link>
 
@@ -129,8 +129,8 @@ export function SideNav() {
                   group flex items-center gap-3 rounded-xl px-3 py-2.5
                   transition-all duration-300 ease-spring
                   ${isActive
-                    ? "bg-white/10 text-white shadow-inner-glow"
-                    : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
+                    ? "bg-brand-50 text-brand-700 shadow-inner-glow"
+                    : "text-surface-500 hover:bg-surface-100 hover:text-surface-800"
                   }
                 `}
               >
@@ -139,7 +139,7 @@ export function SideNav() {
                 </span>
                 <span className="text-sm font-semibold">{item.label}</span>
                 {isActive && (
-                  <span className="ml-auto h-1.5 w-1.5 rounded-full bg-ember-400 animate-pulse" />
+                  <span className="ml-auto h-1.5 w-1.5 rounded-full bg-brand-500 animate-pulse" />
                 )}
               </Link>
             )
@@ -147,8 +147,8 @@ export function SideNav() {
         </nav>
 
         {/* Bottom section */}
-        <div className="border-t border-white/[0.06] pt-4">
-          <p className="px-3 text-[10px] uppercase tracking-[0.15em] text-slate-600">
+        <div className="border-t border-surface-200 pt-4">
+          <p className="px-3 text-[10px] uppercase tracking-[0.15em] text-surface-400">
             v1.0 — Spontaneous meetups
           </p>
         </div>

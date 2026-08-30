@@ -27,7 +27,7 @@ export function SkeletonLoader({ variant = "card", count = 1, className = "" }) 
     return (
       <div className={`space-y-3 ${className}`}>
         {items.map((i) => (
-          <div key={i} className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4">
+          <div key={i} className="flex items-center gap-3 rounded-2xl border border-surface-200 bg-surface-50 p-4">
             <div className="skeleton h-11 w-11 shrink-0 rounded-full" />
             <div className="flex-1 space-y-2">
               <div className="skeleton h-4 w-28 rounded-lg" />
@@ -47,7 +47,7 @@ export function SkeletonLoader({ variant = "card", count = 1, className = "" }) 
     return (
       <div className={`grid grid-cols-2 gap-3 sm:grid-cols-4 ${className}`}>
         {items.map((i) => (
-          <div key={i} className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4">
+          <div key={i} className="rounded-2xl border border-surface-200 bg-surface-50 p-4">
             <div className="skeleton mb-2 h-3 w-16 rounded-lg" />
             <div className="skeleton h-7 w-12 rounded-lg" />
           </div>
@@ -60,7 +60,7 @@ export function SkeletonLoader({ variant = "card", count = 1, className = "" }) 
   return (
     <div className={`space-y-4 ${className}`}>
       {items.map((i) => (
-        <div key={i} className="rounded-3xl border border-white/[0.06] bg-white/[0.02] p-5">
+        <div key={i} className="rounded-3xl border border-surface-200 bg-surface-50 p-5">
           <div className="skeleton mb-3 h-4 w-24 rounded-lg" />
           <div className="skeleton mb-2 h-6 w-48 rounded-lg" />
           <div className="skeleton h-4 w-full rounded-lg" />

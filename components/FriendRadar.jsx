@@ -157,7 +157,7 @@ export function FriendRadar({ userLocation, userId }) {
         const fuzzed = fuzzLocation(signal.lat, signal.lng)
         // Use a distinct high-contrast color for friends so they stand out
         const color = signal.authorId === userId
-            ? "#ef5f1f"
+            ? "#10b981"
             : signal.isFriend
               ? "#22c55e" // bright green for friends (overrides vibe hex to improve visibility)
               : "#0ea5e9"
@@ -223,7 +223,7 @@ export function FriendRadar({ userLocation, userId }) {
       <div className="h-screen w-full flex items-center justify-center bg-[#1e1e2e] p-6 text-center text-white">
         <div className="max-w-md space-y-2 rounded-2xl border border-red-500/30 bg-red-500/10 p-5">
           <p className="text-base font-bold text-red-200">Google Maps failed to load</p>
-          <p className="text-sm text-slate-200">
+          <p className="text-sm text-surface-700">
             Enable the Maps JavaScript API for this project in Google Cloud and make sure the API key is allowed to use it.
           </p>
         </div>
@@ -247,10 +247,10 @@ export function FriendRadar({ userLocation, userId }) {
               <input
                 type="text"
                 placeholder="Search places or coffee..."
-                className="w-full bg-transparent text-sm font-semibold text-white outline-none placeholder:text-slate-500"
+                className="w-full bg-transparent text-sm font-semibold text-white outline-none placeholder:text-surface-400"
               />
             </Autocomplete>
-            <svg className="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-4 w-4 text-surface-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
@@ -270,7 +270,7 @@ export function FriendRadar({ userLocation, userId }) {
             <button
               key={item.term}
               onClick={() => quickSearch(item.term)}
-              className="glass-strong whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold text-white transition-all hover:bg-white/20 active:scale-95 border border-white/10"
+              className="glass-strong whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold text-white transition-all hover:bg-surface-100 active:scale-95 border border-surface-200"
             >
               {item.label}
             </button>
@@ -295,13 +295,13 @@ export function FriendRadar({ userLocation, userId }) {
         {/* You */}
         <AdvancedMapMarker 
           position={userLocation}
-          color="#8E5BF8"
+          color="#ff7a59"
         />
         <Circle
           center={userLocation}
           radius={150}
           options={{
-            fillColor: "#8E5BF8",
+            fillColor: "#ff7a59",
             fillOpacity: 0.1,
             strokeWeight: 0
           }}
@@ -363,8 +363,8 @@ export function FriendRadar({ userLocation, userId }) {
             onCloseClick={() => setSearchResult(null)}
           >
             <div className="p-1 min-w-[150px]">
-              <h4 className="font-bold text-slate-900">{searchResult.name}</h4>
-              <p className="text-[10px] text-slate-600 line-clamp-1">{searchResult.address}</p>
+              <h4 className="font-bold text-surface-800">{searchResult.name}</h4>
+              <p className="text-[10px] text-surface-400 line-clamp-1">{searchResult.address}</p>
               {searchResult.rating && <p className="text-[10px] text-amber-500 mt-1">⭐ {searchResult.rating}</p>}
               {!pinnedPlaces.some(p => p.name === searchResult.name) && (
                 <button 
@@ -381,23 +381,23 @@ export function FriendRadar({ userLocation, userId }) {
 
       {/* Bottom sheet */}
       <div className={`absolute inset-x-0 bottom-0 z-10 transition-transform duration-500 ease-spring ${sheetOpen ? "translate-y-0" : "translate-y-[calc(100%-3rem)]"}`}>
-        <div className="glass-strong rounded-t-3xl border-t border-white/10 p-4 sm:p-5 shadow-2xl">
-          <button type="button" onClick={() => setSheetOpen(v => !v)} className="mx-auto mb-3 block h-1 w-10 rounded-full bg-white/20 transition-all hover:bg-white/40" />
+        <div className="glass-strong rounded-t-3xl border-t border-surface-200 p-4 sm:p-5 shadow-2xl">
+          <button type="button" onClick={() => setSheetOpen(v => !v)} className="mx-auto mb-3 block h-1 w-10 rounded-full bg-surface-100 transition-all hover:bg-white/40" />
 
           {selectedSignal ? (
             <div className="animate-fade-in">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-slate-400">Selected signal</p>
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-surface-500">Selected signal</p>
                   <h4 className="font-bold text-white">{selectedSignal.userDisplayName}</h4>
                   <div className="flex gap-2 items-center mt-1">
                     {selectedSignal.isFriend ? (
                       <span className="bg-lime-600/20 text-lime-300 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Friend</span>
                     ) : (
-                      <span className="bg-blue-500/20 text-blue-300 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Discover</span>
+                      <span className="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Discover</span>
                     )}
-                    <span className="text-slate-500 text-[10px]">•</span>
-                    <span className="text-slate-400 text-[10px] uppercase tracking-widest">{selectedSignal.distText} away</span>
+                    <span className="text-surface-400 text-[10px]">•</span>
+                    <span className="text-surface-500 text-[10px] uppercase tracking-widest">{selectedSignal.distText} away</span>
                   </div>
                   <div className="mt-2 flex items-center gap-2">
                     <VibePill vibe={selectedSignal.vibe} />
@@ -407,7 +407,7 @@ export function FriendRadar({ userLocation, userId }) {
                   </div>
                 </div>
                 <div className="flex gap-2">
-                  <button onClick={() => handleDropIn(selectedSignal)} className="btn-white !px-4 !py-2 !text-xs shadow-glow-white">Drop In</button>
+                  <button onClick={() => handleDropIn(selectedSignal)} className="btn-white !px-4 !py-2 !text-xs shadow-soft">Drop In</button>
                   <button onClick={() => setSelectedSignal(null)} className="glass-strong !p-2 rounded-xl text-white">✕</button>
                 </div>
               </div>
@@ -417,7 +417,7 @@ export function FriendRadar({ userLocation, userId }) {
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-display text-lg font-bold text-white">Nearby Now</h3>
                 <div className="flex gap-2">
-                   <span className="rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold text-slate-400 border border-white/10">
+                   <span className="rounded-full bg-surface-100 px-2.5 py-1 text-[10px] font-bold text-surface-500 border border-surface-200">
                     {signals.length} Friends
                   </span>
                   <span className="rounded-full bg-indigo-500/20 px-2.5 py-1 text-[10px] font-bold text-indigo-300 border border-indigo-500/20">
@@ -429,18 +429,18 @@ export function FriendRadar({ userLocation, userId }) {
                 {blobs.map(signal => (
                   <li
                     key={`sheet-${signal.signalId || `${signal.lat}-${signal.lng}`}`}
-                    className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2.5 transition-all duration-200 hover:bg-white/[0.05] cursor-pointer"
+                    className="flex items-center justify-between rounded-xl border border-surface-200 bg-surface-50 px-3 py-2.5 transition-all duration-200 hover:bg-surface-50 cursor-pointer"
                     onClick={() => setSelectedSignal(signal)}
                   >
                     <div className="flex items-center gap-2.5">
                       <div className="h-8 w-8 rounded-full bg-gradient-to-br from-amber-300/80 to-rose-500/70 shadow-lg shadow-amber-500/20" />
                       <div>
-                        <span className="text-sm font-semibold text-slate-100">{signal.userDisplayName || "Friend"}</span>
-                        <p className="text-[10px] text-slate-500">🚶 {signal.walkMin} min walk</p>
+                        <span className="text-sm font-semibold text-surface-800">{signal.userDisplayName || "Friend"}</span>
+                        <p className="text-[10px] text-surface-400">🚶 {signal.walkMin} min walk</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs font-bold text-white">{signal.distText}</span>
+                      <span className="rounded-full bg-surface-100 px-2 py-0.5 text-xs font-bold text-white">{signal.distText}</span>
                       <VibePill vibe={signal.vibe || "anything"} />
                     </div>
                   </li>
@@ -460,13 +460,13 @@ export function FriendRadar({ userLocation, userId }) {
                         📍
                       </div>
                       <div className="max-w-[120px]">
-                        <span className="text-sm font-semibold text-slate-100 truncate block">{place.name}</span>
-                        <p className="text-[10px] text-slate-500 line-clamp-1">{place.address}</p>
+                        <span className="text-sm font-semibold text-surface-800 truncate block">{place.name}</span>
+                        <p className="text-[10px] text-surface-400 line-clamp-1">{place.address}</p>
                       </div>
                     </div>
                     <button 
                       onClick={(e) => { e.stopPropagation(); setPinnedPlaces(prev => prev.filter(p => p.name !== place.name)) }}
-                      className="text-xs text-slate-500 hover:text-rose-400 p-2"
+                      className="text-xs text-surface-400 hover:text-rose-400 p-2"
                     >
                       ✕
                     </button>
@@ -475,14 +475,14 @@ export function FriendRadar({ userLocation, userId }) {
 
                 {signals.length === 0 && pinnedPlaces.length === 0 && (
                   <li className="flex flex-col items-center justify-center py-8 text-center">
-                    <div className="h-12 w-12 rounded-full bg-white/5 flex items-center justify-center mb-2">
-                      <svg className="h-6 w-6 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div className="h-12 w-12 rounded-full bg-surface-50 flex items-center justify-center mb-2">
+                      <svg className="h-6 w-6 text-surface-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
                     </div>
-                    <p className="text-sm text-slate-500 font-medium">Nothing nearby</p>
-                    <p className="text-[10px] text-slate-600 mt-1">Search for places to add them</p>
+                    <p className="text-sm text-surface-400 font-medium">Nothing nearby</p>
+                    <p className="text-[10px] text-surface-400 mt-1">Search for places to add them</p>
                   </li>
                 )}
               </ul>

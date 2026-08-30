@@ -130,7 +130,7 @@ export function SignalAlertProvider({ children }) {
             <a
               href={activeToast.type === 'signal' ? '/radar' : `/chat/${activeToast.roomId}`}
               onClick={() => setActiveToast(null)}
-              className="flex items-center gap-3 p-4 glass-strong rounded-2xl border border-white/10 shadow-2xl transition-all hover:border-white/20"
+              className="flex items-center gap-3 p-4 glass-strong rounded-2xl border border-surface-200 shadow-2xl transition-all hover:border-surface-200"
             >
               <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg ${
                 activeToast.type === 'message' ? 'bg-indigo-500/20 text-indigo-400' : 'bg-amber-500/20 text-amber-400'
@@ -138,17 +138,17 @@ export function SignalAlertProvider({ children }) {
                 {activeToast.type === 'message' ? '💬' : '📍'}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500">
+                <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-surface-400">
                   {activeToast.type === 'message' ? 'New message' : 'Nearby signal'}
                 </p>
-                <h4 className="text-sm font-bold text-white truncate">
+                <h4 className="text-sm font-bold text-surface-900 truncate">
                   {activeToast.senderName || activeToast.displayName || 'Someone'}
                 </h4>
-                <p className="text-xs text-slate-400 truncate mt-0.5">
+                <p className="text-xs text-surface-500 truncate mt-0.5">
                   {activeToast.type === 'message' ? activeToast.content : `A friend is nearby (${activeToast.distance}km)`}
                 </p>
               </div>
-              <svg className="h-4 w-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="h-4 w-4 text-surface-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
             </a>
@@ -167,7 +167,7 @@ export function SignalAlertProvider({ children }) {
                   </div>
                   <span className="absolute -right-1 -top-1 flex h-4 w-4">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex h-4 w-4 rounded-full bg-emerald-400 border-2 border-night-900" />
+                    <span className="relative inline-flex h-4 w-4 rounded-full bg-emerald-400 border-2 border-surface-50" />
                   </span>
                 </div>
                 
@@ -175,7 +175,7 @@ export function SignalAlertProvider({ children }) {
                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-400">
                     Incoming call
                   </p>
-                  <h4 className="mt-0.5 font-display text-lg font-bold text-white truncate">
+                  <h4 className="mt-0.5 font-display text-lg font-bold text-surface-900 truncate">
                     {activeCall.displayName}
                   </h4>
                   <div className="mt-1.5 flex items-center gap-2">
@@ -187,7 +187,7 @@ export function SignalAlertProvider({ children }) {
                   <Link 
                     href={`/chat/${activeCall.roomId}`} 
                     onClick={() => setActiveCall(null)}
-                    className="btn-primary !bg-green-500 !text-white !px-4 !py-2.5 !text-[11px] !font-black uppercase tracking-widest shadow-lg shadow-green-500/40 hover:!bg-green-400 transition-all hover:scale-105 active:scale-95"
+                    className="btn-primary !bg-green-500 !text-surface-900 !px-4 !py-2.5 !text-[11px] !font-black uppercase tracking-widest shadow-lg shadow-green-500/40 hover:!bg-green-400 transition-all hover:scale-105 active:scale-95"
                   >
                     Accept Call
                   </Link>

@@ -19,13 +19,14 @@ export async function GET(req) {
 
     const skip = (page - 1) * limit
 
-    const hangouts = await Hangout.find({ endedAt: { $ne: null } })
+    const baseQuery = { endedAt: { $ne: null }, members: userId }
+    const hangouts = await Hangout.find(baseQuery)
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
       .lean()
 
-    const total = await Hangout.countDocuments({ endedAt: { $ne: null } })
+    const total = await Hangout.countDocuments(baseQuery)
 
     return NextResponse.json({
       hangouts: hangouts.map((h) => ({

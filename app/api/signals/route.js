@@ -19,9 +19,13 @@ export async function GET(req) {
       return Response.json({ signals: [] })
     }
 
-    // Get friends to show their signals
-    const friendships = await Friendship.find({ userId }).select("friendId")
-    const friendIds = friendships.map((f) => f.friendId).filter(Boolean)
+    // Get accepted friends to show their signals
+    const friendships = await Friendship.find({
+      $or: [{ userId, status: "accepted" }, { friendId: userId, status: "accepted" }],
+    }).select("userId friendId")
+    const friendIds = friendships.map((f) =>
+      String(f.userId) === String(userId) ? f.friendId : f.userId
+    ).filter(Boolean)
     
     // Add own ID
     const queryIds = [...friendIds, userId]
@@ -92,8 +96,11 @@ export async function POST(req) {
       expiresAt,
     })
 
-    // Notify friends
-    const friendships = await Friendship.find({ friendId: userId }).select("userId")
+    // Notify accepted friends
+    const friendships = await Friendship.find({
+      friendId: userId,
+      status: "accepted",
+    }).select("userId")
     const triggerIds = friendships.map((f) => f.userId?.toString()).filter(Boolean)
     // Add self to trigger list so UI updates
     if (!triggerIds.includes(userId)) triggerIds.push(userId)

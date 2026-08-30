@@ -93,16 +93,16 @@ export default function DiscoverPage() {
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
       {/* Header */}
       <section className="mb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">City layer</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-surface-400">City layer</p>
         <h1 className="mt-1 font-display text-3xl font-bold text-white">Discover people</h1>
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 text-sm text-surface-500">
           Find vibe-matched strangers nearby who are also free right now.
         </p>
       </section>
 
       {/* Filters */}
       <section className="glass-card p-5 sm:p-6">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Filter by vibe</p>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-surface-400">Filter by vibe</p>
         <div className="flex flex-wrap gap-2.5">
           {VIBES.map((v) => (
             <VibeIcon
@@ -118,14 +118,14 @@ export default function DiscoverPage() {
 
         <div className="mt-5 flex gap-3">
           <div className="flex-1">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Radius</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-surface-400">Radius</p>
             <select
               value={radius}
               onChange={(e) => setRadius(Number(e.target.value))}
               className="input-glow w-full !py-3"
             >
               {[1, 3, 5, 10].map((r) => (
-                <option key={r} value={r} className="bg-night-800">{r} km</option>
+                <option key={r} value={r} className="bg-white">{r} km</option>
               ))}
             </select>
           </div>
@@ -162,7 +162,7 @@ export default function DiscoverPage() {
           <SkeletonLoader variant="signal" count={4} />
         ) : results.length > 0 ? (
           <div className="space-y-3 stagger-children">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 mb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-surface-400 mb-3">
               {results.length} {results.length === 1 ? "person" : "people"} found
             </p>
             {results.map((result) => (
@@ -228,13 +228,13 @@ function DiscoverCard({ result, onSayHi }) {
             )}
           </div>
 
-          <p className="mt-1 text-sm text-slate-400 line-clamp-2">
+          <p className="mt-1 text-sm text-surface-500 line-clamp-2">
             {result.publicBio || "Open to a quick hello."}
           </p>
 
           <div className="mt-2 flex flex-wrap gap-1.5">
             <VibePill vibe={result.vibe} />
-            <span className="rounded-full bg-white/[0.06] border border-white/[0.08] px-2 py-0.5 text-xs text-slate-300">
+            <span className="rounded-full bg-surface-100 border border-surface-200 px-2 py-0.5 text-xs text-surface-500">
               {result.distanceKm} km away
             </span>
           </div>
